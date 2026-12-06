@@ -14,6 +14,20 @@ Game duel kosakata dua pemain untuk kegiatan **English & Arabic Camp SMK Mambaul
 
 Kontrol keyboard: Pemain 1 `Q W A S` (atau `1–4`), Pemain 2 `O P K L` (atau `7–0`). Paling enak di layar sentuh / TV interaktif dalam mode layar penuh.
 
+## Suara
+
+Semua efek suara dan musik latar dibuat langsung oleh kode (Web Audio), jadi tidak ada file musik dan tidak ada masalah lisensi:
+
+- Efek: jawaban benar/salah, terjangan, angin Bayu, selendang Sekar, pukulan, Triple Burst, tangkisan, hitung mundur, gong K.O., dan musik kemenangan.
+- Musik latar: irama laga bernuansa gamelan (tangga nada pelog, kendang, saron/bonang, gong) yang makin cepat saat darah salah satu pemain tinggal sedikit atau waktu tinggal 20 detik.
+- Tombol **Musik** dan **Suara** ada di halaman pengaturan dan di pojok arena.
+
+Ingin memakai lagu sendiri? Taruh file `assets/bgm.mp3` di repo; game otomatis memakainya sebagai musik latar.
+
+## Pasang sebagai aplikasi
+
+Game ini PWA: buka dari alamat GitHub Pages, lalu tekan **Pasang aplikasi** di halaman depan (atau menu browser ⋮ → *Instal aplikasi* / *Tambahkan ke layar utama*). Setelah dibuka sekali, game tetap bisa dimainkan tanpa internet.
+
 ## Bank kata
 
 Bank kata bisa diubah langsung di halaman pengaturan, satu baris satu kata:
@@ -26,7 +40,7 @@ Bank kata yang disimpan tersimpan di browser perangkat yang dipakai (localStorag
 
 ## Menjalankan
 
-Aplikasi statis tanpa build: `index.html` plus folder `assets/`. Aktifkan GitHub Pages atau deploy ke Vercel dari repo ini. Untuk dibuka langsung dari komputer, jalankan server lokal (misal `python -m http.server`) agar gambar di `assets/` termuat.
+Aplikasi statis tanpa build: `index.html`, `manifest.webmanifest`, `sw.js`, serta folder `assets/` dan `icons/`. Aktifkan GitHub Pages atau deploy ke Vercel dari repo ini. Untuk dibuka langsung dari komputer, jalankan server lokal (misal `python -m http.server`) agar gambar di `assets/` termuat.
 
 ## Aset
 

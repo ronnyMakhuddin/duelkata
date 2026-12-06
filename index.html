@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Duel Kata · SMK Mambaul Ulum</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#140d08">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <meta name="description" content="Game duel kosakata English &amp; Arabic untuk camp bahasa SMK Mambaul Ulum.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
@@ -42,6 +49,7 @@ button{cursor:pointer}
 .hero .duo{position:absolute;right:max(3vw,8px);bottom:14px;width:min(46%,460px);height:230px}
 .hero .duo .ftr{bottom:0}.hero .duo #h0{left:28%}.hero .duo #h1{left:72%}
 .loading{position:relative;margin-top:10px;font-size:13px;color:var(--dim)}
+.inst{position:relative;margin-top:12px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--gold);background:#140d08cc;color:var(--gold);font-weight:800}
 @media(max-width:760px){.hero .duo{position:relative;right:auto;width:100%;height:190px;margin-top:6px}.hero::before{background:linear-gradient(180deg,#140d08f0 0%,#140d08b0 55%,#140d0830 100%)}}
 .form{padding:24px max(5vw,16px) 40px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));max-width:1240px;width:100%;margin:0 auto}
 .card{background:var(--pan);border:1px solid var(--ln);border-radius:14px;padding:18px;display:grid;gap:16px;align-content:start}
@@ -72,6 +80,8 @@ details summary{cursor:pointer;font-weight:800;padding:10px 0}
     <h1>Duel Kata<br><b>English &amp; Arabic Camp</b></h1>
     <p>Bayu si penari kipas melawan Sekar si pendekar selendang di pendopo. Jawab arti kata dengan benar untuk menyerang lawan. Tiga benar beruntun = Triple Burst.</p>
     <div class="loading" id="loadMsg">Memuat karakter…</div>
+    <button class="inst hidden" id="instBtn" type="button">Pasang aplikasi</button>
+    <div class="loading" id="instMsg"></div>
     <div class="duo" id="duo" aria-hidden="true"><div class="ftr" id="h0"><div class="spr"></div></div><div class="ftr" id="h1"><div class="spr"></div></div></div>
   </header>
   <div class="form">
@@ -91,6 +101,7 @@ details summary{cursor:pointer;font-weight:800;padding:10px 0}
         <div><div class="lbl">Darah</div><div class="seg" id="sHp"><button data-v="600">600</button><button data-v="1000">1000</button><button data-v="1500">1500</button></div></div>
         <div><div class="lbl">Waktu</div><div class="seg" id="sDur"><button data-v="60">60 dtk</button><button data-v="90">90 dtk</button><button data-v="150">150 dtk</button></div></div>
       </div>
+      <div><div class="lbl">Audio</div><div class="seg"><button data-au="music">Musik</button><button data-au="sound">Suara</button></div></div>
       <button class="go" id="goBtn">MULAI DUEL</button>
       <div class="msg bad" id="goMsg" role="status"></div>
       <p class="note">Keyboard: Pemain 1 tombol <b>Q W A S</b> (atau 1–4), Pemain 2 tombol <b>O P K L</b> (atau 7–0). Paling enak dimainkan di layar sentuh / TV interaktif dalam mode layar penuh.</p>
@@ -122,7 +133,7 @@ details summary{cursor:pointer;font-weight:800;padding:10px 0}
 .mid{text-align:center;min-width:76px}
 .clock{font:900 clamp(30px,4vw,48px)/1 var(--hud);font-variant-numeric:tabular-nums}
 .vs{font:900 14px/1 var(--hud);font-style:italic;color:var(--gold);letter-spacing:2px}
-.tools{position:absolute;top:8px;right:10px;display:flex;gap:6px;z-index:2}
+.tools{position:absolute;top:8px;right:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;z-index:2;max-width:70%}
 .tb{min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid #ffffff33;background:#140d08cc;font-size:13px;font-weight:700}
 </style>
 <section id="game" class="hidden" aria-label="Arena duel">
@@ -153,7 +164,7 @@ details summary{cursor:pointer;font-weight:800;padding:10px 0}
         <div class="ftr" id="f0"><div class="spr"></div></div>
     <div class="ftr" id="f1"><div class="spr"></div></div>
     <div class="cd" id="cd"></div>
-    <div class="tools"><button class="tb" id="fsBtn">Layar penuh</button><button class="tb" id="exitBtn">Keluar</button></div>
+    <div class="tools"><button class="tb" data-au="music">Musik</button><button class="tb" data-au="sound">Suara</button><button class="tb" id="fsBtn">Layar penuh</button><button class="tb" id="exitBtn">Keluar</button></div>
   </div>
 
 <style>
@@ -576,7 +587,7 @@ const parse = (txt, lang) => txt.split('\n').map((l) => l.trim()).filter((l) => 
 }).filter((x) => x.w && x.m);
 
 // ───── settings ─────
-let S = { lang: 'en', dir: 'w2m', topics: [], hp: 1000, dur: 90, char: 'bs' };
+let S = { lang: 'en', dir: 'w2m', topics: [], hp: 1000, dur: 90, char: 'bs', music: true, sound: true };
 try { Object.assign(S, JSON.parse(store.get('duel.s') || '{}')); } catch {}
 const tEn = $('#tEn'), tAr = $('#tAr');
 tEn.value = store.get('duel.en') || EN_DEF; tAr.value = store.get('duel.ar') || AR_DEF;
@@ -586,7 +597,7 @@ const inLang = (b) => b.filter((x) => S.lang === 'mix' || x.lang === S.lang);
 function seg(id, key, num) {
   const box = $(id);
   const paint = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(String(S[key]) === b.dataset.v)));
-  box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S[key] = num ? +b.dataset.v : b.dataset.v; if (key === 'lang') S.topics = []; paint(); drawTopics(); saveS(); });
+  box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; AU.sfx('tap'); S[key] = num ? +b.dataset.v : b.dataset.v; if (key === 'lang') S.topics = []; paint(); drawTopics(); saveS(); });
   paint();
 }
 const saveS = () => store.set('duel.s', JSON.stringify(S));
@@ -605,17 +616,106 @@ $('#n1').value = store.get('duel.n1') || $('#n1').value; $('#n2').value = store.
 $('#saveBank').onclick = () => { const ok = store.set('duel.en', tEn.value) && store.set('duel.ar', tAr.value); $('#bankMsg').textContent = ok ? 'Tersimpan.' : 'Browser ini tidak mengizinkan penyimpanan; bank kata tetap dipakai selama halaman terbuka.'; later(2500, () => { $('#bankMsg').textContent = ''; }); };
 $('#resetBank').onclick = () => { tEn.value = EN_DEF; tAr.value = AR_DEF; drawTopics(); $('#bankMsg').textContent = 'Contoh dikembalikan (belum disimpan).'; };
 
+// ───── audio: every sound is synthesized with Web Audio (no files, no licence questions) ─────
+// Backsound: an original gamelan-flavoured fighting loop in the pelog scale (kendang, saron/bonang, gong, a driving bass).
+// If assets/bgm.mp3 exists next to the page, that file is used as the backsound instead.
+const AU = (() => {
+  let ctx = null, master, sfxG, bgmG, noiseBuf, timer = null, nextT = 0, step = 0, bar = 0, intense = false, playing = false;
+  let file = null, fileOk = false, music = true, sound = true;
+  try { file = new Audio('assets/bgm.mp3'); file.loop = true; file.preload = 'auto'; file.addEventListener('canplaythrough', () => { fileOk = true; }, { once: true }); file.addEventListener('error', () => { fileOk = false; }); } catch { file = null; }
+  const init = () => {
+    if (!ctx) {
+      try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return false; }
+      const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(ctx.destination);
+      master = ctx.createGain(); master.gain.value = 0.9; master.connect(comp);
+      sfxG = ctx.createGain(); sfxG.gain.value = sound ? 1 : 0; sfxG.connect(master);
+      bgmG = ctx.createGain(); bgmG.gain.value = 0.7; bgmG.connect(master);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return true;
+  };
+  function tone(f, t, dur, { type = 'sine', g = 0.3, a = 0.004, out = sfxG, f2 } = {}) {
+    const o = ctx.createOscillator(), v = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(g, t + a); v.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(v); v.connect(out); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function noise(t, dur, { g = 0.3, type = 'bandpass', f = 1000, f2, q = 1, out = sfxG, a = 0.003 } = {}) {
+    const s = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), v = ctx.createGain(); s.buffer = noiseBuf; s.loop = true;
+    fl.type = type; fl.frequency.setValueAtTime(f, t); if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur); fl.Q.value = q;
+    v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(g, t + a); v.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(fl); fl.connect(v); v.connect(out); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.05);
+  }
+  // a struck bronze: inharmonic partials like a gong / bonang
+  const metal = (f, t, dur, g, out = sfxG) => [1, 2.76, 5.4, 8.93].forEach((r, i) => tone(f * r, t, dur / (1 + i * 0.7), { g: g / (1 + i * 1.4), out }));
+  // pelog bem (5 tones) from D4
+  const PEL = [0, 120, 270, 670, 785], pf = (n, base = 293.66) => base * 2 ** ((Math.floor(n / 5) * 1200 + PEL[((n % 5) + 5) % 5]) / 1200);
+  const SFX = {
+    tap: (t) => tone(880, t, 0.05, { type: 'triangle', g: 0.07 }),
+    right: (t) => { metal(pf(7), t, 0.35, 0.14); metal(pf(9), t + 0.07, 0.5, 0.13); },
+    wrong: (t) => { tone(150, t, 0.3, { type: 'square', g: 0.08, f2: 85 }); tone(153, t, 0.3, { type: 'sawtooth', g: 0.05, f2: 88 }); },
+    whoosh: (t, kind) => { noise(t, 0.34, { f: kind === 'sekar' ? 900 : 450, f2: kind === 'sekar' ? 5200 : 3600, q: 1.3, g: 0.34 }); if (kind === 'sekar') [10, 11, 12].forEach((n, i) => tone(pf(n), t + 0.05 + i * 0.04, 0.32, { g: 0.04 })); else noise(t + 0.05, 0.3, { type: 'highpass', f: 2500, f2: 7000, g: 0.08 }); },
+    dash: (t) => noise(t, 0.16, { type: 'lowpass', f: 700, f2: 2200, g: 0.16 }),
+    hit: (t) => { tone(190, t, 0.22, { g: 0.7, f2: 45 }); noise(t, 0.16, { type: 'lowpass', f: 3200, f2: 300, g: 0.5 }); },
+    heavy: (t) => { tone(140, t, 0.5, { g: 0.85, f2: 35 }); noise(t, 0.4, { type: 'lowpass', f: 2600, f2: 220, g: 0.6 }); noise(t + 0.02, 0.6, { type: 'highpass', f: 5000, g: 0.14 }); metal(110, t, 1.6, 0.2); },
+    block: (t) => { metal(620, t, 0.55, 0.22); noise(t, 0.08, { type: 'highpass', f: 3000, g: 0.25 }); },
+    tick: (t) => tone(1320, t, 0.07, { type: 'square', g: 0.05 }),
+    count: (t) => metal(pf(5), t, 0.45, 0.2),
+    go: (t) => { metal(98, t, 2.4, 0.38); noise(t, 0.55, { type: 'highpass', f: 4000, g: 0.12 }); tone(196, t, 0.6, { type: 'sawtooth', g: 0.07 }); },
+    ko: (t) => { metal(65.4, t, 4.5, 0.55); tone(55, t, 1.3, { g: 0.6, f2: 30 }); noise(t, 1.2, { type: 'lowpass', f: 900, f2: 120, g: 0.35 }); },
+    win: (t) => { [0, 1, 2, 3, 4, 5, 7].forEach((n, i) => metal(pf(n + 5), t + i * 0.11, 0.6, 0.12)); metal(98, t + 0.8, 2.5, 0.3); },
+  };
+  // ── the backsound: 16 steps a bar, phrases A A B B, faster and busier when intense ──
+  const MEL = [
+    [[5,-1,4,-1,5,7,-1,5,4,-1,2,-1,4,5,-1,-1],[2,-1,4,5,-1,4,2,-1,1,-1,2,-1,4,-1,-1,-1],[5,-1,4,-1,5,7,-1,8,7,-1,5,-1,4,5,-1,7],[8,-1,7,5,-1,4,-1,2,4,-1,-1,5,-1,-1,-1,-1]],
+    [[0,0,-1,2,-1,0,4,-1,2,2,-1,4,-1,2,5,-1],[4,4,-1,5,-1,4,7,-1,5,-1,4,-1,2,-1,1,-1],[0,0,-1,2,-1,0,4,-1,2,2,-1,4,-1,5,7,-1],[8,-1,7,-1,5,-1,4,-1,2,-1,1,-1,0,-1,-1,-1]],
+  ];
+  const ROOT = [[0, 2, 0, 4], [0, 4, 3, 1]];
+  const DHUNG = [1,0,0,1,0,0,1,0,0,0,1,0,1,0,0,0], TAK = [0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0], DRIVE = [1,0,1,1,0,1,1,0,1,0,1,1,0,1,1,0];
+  function sched(t) {
+    const sec = Math.floor(bar / 8) % 2, b4 = bar % 4, k = step, out = bgmG, root = ROOT[sec][b4];
+    if (DHUNG[k] || (intense && k % 4 === 2)) tone(150, t, 0.22, { g: 0.55, f2: 58, out });                     // kendang dhung
+    if (TAK[k]) noise(t, 0.07, { f: 1800, q: 2, g: 0.35, out });                                                   // kendang tak
+    if (k % 2 === 1 || intense) noise(t, 0.035, { type: 'highpass', f: 7000, g: intense ? 0.08 : 0.06, out });   // ket
+    if (DRIVE[k]) { const f = pf(root, 73.4); tone(f, t, 0.16, { type: 'sawtooth', g: 0.09, out }); tone(f / 2, t, 0.2, { type: 'triangle', g: 0.16, out }); }
+    const m = MEL[sec][b4][k]; if (m >= 0) { const f = pf(m, 293.66); tone(f, t, 0.3, { type: 'triangle', g: 0.11, out }); tone(f * 2.76, t, 0.12, { g: 0.025, out }); if (intense) tone(f * 2, t, 0.2, { type: 'triangle', g: 0.05, out }); }
+    if (k === 0 && b4 === 0) metal(pf(root, 73.4), t, 2.2, 0.28, out);                                            // gong
+    if (k === 0 && b4 === 2) metal(pf(root + 2, 146.8), t, 1.1, 0.14, out);                                        // kempul
+  }
+  function pump() {
+    if (!playing) return; const spb = 60 / (intense ? 152 : 138) / 4;
+    while (nextT < ctx.currentTime + 0.12) { sched(nextT); nextT += spb; step = (step + 1) % 16; if (!step) bar++; }
+  }
+  return {
+    init,
+    sfx(name, arg) { if (!sound || !init()) return; try { SFX[name](ctx.currentTime + 0.005, arg); } catch {} },
+    bgm(on) {
+      playing = false; clearInterval(timer); timer = null; if (file) { try { file.pause(); } catch {} }
+      if (!on || !music || !init()) return;
+      if (file && fileOk) { file.volume = 0.55; file.currentTime = 0; file.play().catch(() => {}); return; }
+      playing = true; step = 0; bar = 0; nextT = ctx.currentTime + 0.08; pump(); timer = setInterval(pump, 25);
+    },
+    intense(b) { intense = !!b; },
+    set(kind, on) { if (kind === 'music') { music = on; if (!on) this.bgm(false); } else { sound = on; if (sfxG) sfxG.gain.value = on ? 1 : 0; } },
+    get usingFile() { return !!(file && fileOk); },
+  };
+})();
+AU.set('music', S.music); AU.set('sound', S.sound);
+function paintAudio() { document.querySelectorAll('[data-au]').forEach((b) => { const k = b.dataset.au; b.setAttribute('aria-pressed', String(S[k])); b.textContent = (k === 'music' ? 'Musik ' : 'Suara ') + (S[k] ? 'nyala' : 'mati'); }); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-au]'); if (!b) return; const k = b.dataset.au; S[k] = !S[k]; AU.init(); AU.set(k, S[k]); if (k === 'music' && S[k] && G && G.live) AU.bgm(true); if (k === 'sound' && S[k]) AU.sfx('tap'); saveS(); paintAudio(); });
+paintAudio();
+
 // ───── fighters: sprite sheets (Bayu: kipas & angin, Sekar: selendang & cahaya) ─────
 // frames: [x, y, w, h, anchorX, anchorY] in the atlas; the anchor is the point between the feet
 const META = {"boy":{"w":2048,"h":1162,"frames":{"idle":[[1493,539,220,206,118.3,202.2],[1715,539,214,206,114.0,202.2],[1426,749,138,205,76.3,202.2],[1566,749,135,205,67.7,202.2],[0,749,200,206,104.3,201.1],[202,749,195,206,114.0,201.1],[1703,749,197,205,114.0,202.2],[399,749,198,206,116.1,202.2],[599,749,198,206,110.8,202.2],[799,749,198,206,114.0,201.1],[999,749,198,206,114.0,201.1]],"walk":[[1268,279,168,208,94.6,201.1],[1438,279,193,208,113.0,203.3],[673,539,190,207,109.8,203.3],[1633,279,178,208,104.3,204.3],[1813,279,191,208,109.8,201.1],[865,539,193,207,112.0,204.3]],"attack":[[1384,0,268,259,142.2,255.1],[1654,0,279,259,146.3,255.1],[0,279,280,258,149.1,253.7],[622,279,290,213,151.9,209.1],[357,0,329,276,135.2,264.8],[688,0,341,276,132.4,262.0],[0,0,355,277,128.2,260.6],[1031,0,351,269,112.2,257.8]],"block":[[0,539,227,208,122.7,202.2],[1060,539,219,207,117.1,203.3],[1199,749,225,206,121.5,202.2],[229,539,221,208,116.0,204.4],[452,539,219,208,118.2,203.3],[1281,539,210,207,117.1,203.3]],"victory":[[521,957,186,196,105.8,192.8],[876,957,221,177,111.4,173.8],[0,957,198,205,111.4,201.7],[914,279,191,213,100.3,210.6],[282,279,169,257,90.3,255.2],[453,279,167,250,88.6,247.4]],"ko":[[1099,957,170,145,87.1,141.9],[362,957,157,199,82.8,194.6],[200,957,160,203,88.2,197.8],[1107,279,159,213,91.4,208.6],[709,957,165,178,93.5,174.2],[1271,957,206,120,107.5,117.2],[1479,957,205,94,105.4,90.3],[1686,957,261,58,137.6,53.8]]}},"girl":{"w":2048,"h":835,"frames":{"idle":[[1307,0,81,208,39.4,203.8],[1390,0,82,208,41.3,204.7],[451,213,88,207,38.5,202.8],[1474,0,89,208,39.4,203.8],[200,0,80,209,39.4,204.7],[1078,423,83,205,41.3,201.9]],"walk":[[282,0,151,209,80.5,202.5],[1565,0,153,208,81.8,202.5],[894,213,148,206,76.7,202.5],[435,0,148,209,83.0,202.5],[1044,213,141,206,74.2,202.5],[1187,213,138,206,73.0,202.5],[1327,213,140,206,74.2,202.5],[1469,213,141,206,76.7,202.5]],"run":[[1163,423,122,205,62.7,201.3],[1287,423,120,205,61.4,200.0],[1409,423,136,205,70.6,200.0],[0,631,125,204,66.7,200.0],[127,631,136,204,74.5,200.0],[1720,0,110,208,58.8,203.9],[1547,423,136,205,69.3,200.0],[1685,423,145,205,69.3,200.0]],"attack":[[585,0,164,209,103.9,204.4],[265,631,167,204,106.1,201.1],[541,213,168,207,105.0,202.2],[751,0,181,209,119.3,204.4],[1612,213,341,206,116.0,201.1],[0,213,302,208,118.2,204.4],[934,0,371,209,116.0,204.4]],"block":[[434,631,137,162,68.5,158.0],[711,213,181,207,71.8,202.2],[0,423,197,206,80.7,202.2],[199,423,203,206,81.8,201.1],[404,423,228,206,93.9,202.2]],"special":[[1832,423,180,205,68.0,203.0],[634,423,231,206,67.0,203.0],[867,423,209,206,113.7,203.0],[304,213,145,208,69.0,204.1],[0,0,198,211,67.0,208.1]],"ko":[[1660,631,265,105,129.3,101.7],[1112,631,274,122,132.6,118.2],[1388,631,270,113,126.0,108.3],[573,631,265,147,128.2,143.6],[840,631,270,133,124.9,128.2]]}}};
 const R = (row, ids) => ids.map((k) => [row, k]), N = (n) => [...Array(n).keys()];
 const CH = {
-  bayu: { name: 'Bayu', img: 'assets/bayu.webp', m: META.boy, A: {
-    idle: { f: R('idle', N(11)), fps: 7, loop: 1 }, walk: { f: R('walk', N(6)), fps: 10, loop: 1 },
+  bayu: { key: 'bayu', reach: 1.0, name: 'Bayu', img: 'assets/bayu.webp', m: META.boy, A: {
+    idle: { f: R('idle', N(11)), fps: 7, loop: 1 }, walk: { f: R('walk', N(6)), fps: 10, loop: 1 }, dash: { f: R('walk', N(6)), fps: 22, loop: 1 },
     attack: { f: R('attack', [2, 3, 4, 5, 6, 7]), fps: 14, hit: 2 }, block: { f: R('block', [0, 1, 2, 2, 2, 5]), fps: 12 },
     hurt: { f: R('ko', [3, 3, 3, 3]), fps: 10 }, ko: { f: R('ko', [3, 4, 5, 6, 7]), fps: 8, hold: 1 }, win: { f: R('victory', N(6)), fps: 8, hold: 1 } } },
-  sekar: { name: 'Sekar', img: 'assets/sekar.webp', m: META.girl, A: {
-    idle: { f: R('attack', [0, 1, 2, 3, 2, 1]), fps: 6, loop: 1 }, walk: { f: R('walk', N(8)), fps: 11, loop: 1 },
+  sekar: { key: 'sekar', reach: 0.95, name: 'Sekar', img: 'assets/sekar.webp', m: META.girl, A: {
+    idle: { f: R('attack', [0, 1, 2, 3, 2, 1]), fps: 6, loop: 1 }, walk: { f: R('walk', N(8)), fps: 11, loop: 1 }, dash: { f: R('run', N(8)), fps: 24, loop: 1 },
     attack: { f: R('attack', [3, 4, 5, 6]), fps: 11, hit: 2 }, block: { f: R('block', [1, 2, 3, 4, 4]), fps: 12 },
     hurt: { f: R('block', [0, 0, 0, 0]), fps: 10 }, ko: { f: [['block', 0], ...R('ko', [0, 1, 2])], fps: 7, hold: 1 }, win: { f: R('special', [2, 3, 4]), fps: 6, hold: 1 } } },
 };
@@ -698,13 +798,13 @@ function answer(p, n) {
   const b = p.btns[n], o = p.q.opts[n], c = at(b); p.locked = true; p.el.classList.add('lock');
   b.sq.x = 0.86;
   if (o.ok) {
-    p.right++; p.combo++; p.best = Math.max(p.best, p.combo); b.classList.add('ok'); setDots(p);
+    AU.sfx('right'); p.right++; p.combo++; p.best = Math.max(p.best, p.combo); b.classList.add('ok'); setDots(p);
     ticks(c.x + c.w / 2 - 14, c.y - c.h / 2 + 6, { dir: -0.8, n: 3, r: 10, len: 12 }); kira(c.x - c.w / 2 + 18, c.y - c.h / 2 + 4, { r: 11 });
     p.guard = G.t + 0.8;
     attack(p, G.P[1 - p.i]);
     later(420, () => { if (G && G.live) { ask(p); p.locked = false; } });
   } else {
-    p.wrong++; p.combo = 0; setDots(p); b.classList.add('no'); p.missed.push(p.q.it);
+    AU.sfx('wrong'); p.wrong++; p.combo = 0; setDots(p); b.classList.add('no'); p.missed.push(p.q.it);
     p.btns[p.q.opts.findIndex((x) => x.ok)].classList.add('ok');
     p.shake.v = 900; ticks(c.x, c.y - c.h / 2, { dir: -Math.PI / 2, n: 3, r: 8, len: 10, fan: 0.6 });
     const f = G.F[p.i]; if (f.sp.name === 'idle') f.sp.play('hurt'); f.kx.v += (p.i ? 1 : -1) * 220;
@@ -718,8 +818,13 @@ function attack(a, d) {
   let dmg = 80 + 15 * Math.min(a.combo - 1, 6); if (triple) dmg = Math.round(dmg * 2.2);
   const blocked = d.guard > G.t && !triple;
   if (blocked) dmg = Math.round(dmg * 0.3);
-  fa.sp.play('attack'); const hitMs = fa.sp.a.hit / fa.sp.a.fps * 1000;   // the hit lands on the frame where the wind / light leaves the hand
-  fa.lx.to = 1; later(hitMs + 140, () => { fa.lx.to = 0; });
+  // close the distance first: dash until the defender is inside this character's reach, so the wind / light really lands on them
+  const pa = at(fa.el, 0, 0), pd = at(fd.el, 0, 0), H = 200 * fa.sp.sc, gap = s * (pd.x - pa.x), need = Math.max(0, gap - H * fa.sp.ch.reach);
+  const dashMs = need > 8 ? Math.min(280, 110 + need * 0.3) : 0;
+  if (dashMs) { fa.dash = { from: fa.dx, to: fa.dx + need, t: 0, dur: dashMs / 1000 }; fa.sp.play('dash'); AU.sfx('dash'); }
+  const atk = fa.sp.ch.A.attack, hitMs = dashMs + atk.hit / atk.fps * 1000;   // the hit lands on the frame where the wind / light leaves the hand
+  later(dashMs, () => { if (!G) return; fa.sp.play('attack'); AU.sfx('whoosh', fa.sp.ch.key); });
+  later(hitMs + 260, () => { if (G) fa.dash = { from: fa.dx, to: 0, t: 0, dur: 0.34 }; });
   if (blocked) later(Math.max(0, hitMs - 170), () => { if (G && G.live && fd.sp.name !== 'attack') fd.sp.play('block'); });
   later(hitMs, () => {
     if (!G || !G.live) return;
@@ -727,7 +832,7 @@ function attack(a, d) {
     const c = hitPt(fd), ac = hitPt(fa, 1.1);
     if (blocked) {
       ring(c.x - s * c.H * 0.25, c.y, { rx: 24, ry: 64, w: 6, life: 0.4 }); ticks(c.x - s * c.H * 0.3, c.y, { dir: s > 0 ? Math.PI : 0, n: 5, r: 26, len: 16, fan: 0.4 });
-      sfx('kachi', c.x, c.y - c.H * 0.5, { size: 110 });
+      sfx('kachi', c.x, c.y - c.H * 0.5, { size: 110 }); AU.sfx('block');
       fd.kx.v += s * 260; pop('BLOCK', c.x, c.y + c.H * 0.2, 't' + d.i);
     } else {
       burst(c.x - s * c.H * 0.05, c.y, { r: triple ? 96 : 54, spikes: triple ? 16 : 13 });
@@ -735,7 +840,7 @@ function attack(a, d) {
       later(60, () => shards(c.x, c.y, { dir: s > 0 ? -0.3 : -Math.PI + 0.3, arc: 1.8, n: triple ? 12 : 6, speed: 260 }));
       later(140, () => puff(c.x + s * 30, c.foot, { size: 12, n: 4, vx: s * 40, vy: -10 }));
       fd.kx.v += s * (triple ? 1500 : 850); fd.tilt.v += s * (triple ? 260 : 140);
-      if (fd.sp.name !== 'attack') fd.sp.play('hurt');
+      if (fd.sp.name !== 'attack') fd.sp.play('hurt'); AU.sfx(triple ? 'heavy' : 'hit');
       if (!fx.calm) G.shake.v += triple ? 900 : 420;
       if (triple) { sfx('don', c.x, c.y - c.H * 0.55, { size: 170, ...hollow() }); ring(c.x, c.foot, { rx: 80, ry: 16, w: 7, life: 0.6 }); pop('TRIPLE BURST', at($('#arena'), .5 - s * .08, .5).x, at($('#arena'), .5, .2).y, 'big', 1100); }
       else sfx('shu', c.x + s * 40, c.y - c.H * 0.45, { size: 80 });
@@ -748,7 +853,7 @@ function attack(a, d) {
 
 function ko(w, l) {
   G.live = false; const s = w.i === 0 ? 1 : -1, fl = G.F[l.i], fw = G.F[w.i];
-  later(150, () => { fl.sp.play('ko'); fl.kx.to = s * 30; });
+  AU.bgm(false); later(150, () => { fl.sp.play('ko'); fl.kx.to = s * 30; AU.sfx('ko'); });
   later(900, () => fw.sp.play('win'));
   later(560, () => { const p = hitPt(fl); sfx('zuza', p.x, p.foot - p.H * 0.4, { size: 140, ...hollow() }); puff(p.x, p.foot, { size: 18, n: 6, vx: s * 60, vy: -14, life: 1 }); });
   later(400, () => pop('K.O.', at($('#arena')).x, at($('#arena')).y, 'big', 1300));
@@ -770,6 +875,7 @@ function finish(w) {
     if (!seen.size) { const li = document.createElement('li'); li.textContent = 'Tidak ada. Mantap!'; ul.append(li); }
     grid.append(card);
   }
+  AU.bgm(false); later(w ? 350 : 0, () => AU.sfx('win'));
   $('#res').classList.remove('hidden');
   const r = at($('#rTitle'), 0.5, 0.5); sfx('gogo', r.x, r.y - 50, { size: 150, ...hollow() });
   $('#againBtn').focus();
@@ -784,35 +890,51 @@ function start() {
   store.set('duel.n1', names[0]); store.set('duel.n2', names[1]);
   const mk = (i) => ({ i, name: names[i], hp: S.hp, max: S.hp, combo: 0, best: 0, right: 0, wrong: 0, missed: [], queue: [], locked: true, guard: -1 });
   const chs = pair();
-  const mkF = (i) => ({ el: $('#f' + i), sp: new Sprite($('#f' + i)).set(chs[i]), lx: new Spring(0, 260, 18), kx: new Spring(0, 140, 16), tilt: new Spring(0, 180, 12), sq: new Spring(1, 420, 13) });
+  const mkF = (i) => ({ el: $('#f' + i), dx: 0, dash: null, sp: new Sprite($('#f' + i)).set(chs[i]), lx: new Spring(0, 260, 18), kx: new Spring(0, 140, 16), tilt: new Spring(0, 180, 12), sq: new Spring(1, 420, 13) });
   G = { all, pool, t: 0, intro: 0, left: S.dur, live: false, P: [mk(0), mk(1)], F: [mkF(0), mkF(1)], shake: new Spring(0, 500, 12) };
   G.F.forEach((f) => f.sp.play('walk'));
   $('#setup').classList.add('hidden'); $('#game').classList.remove('hidden'); $('#res').classList.add('hidden');
   for (const p of G.P) { buildPanel(p); setHp(p); setDots(p); $('#nm' + p.i).textContent = p.name; p.wd.textContent = '…'; p.btns.forEach((b) => { b.querySelector('.t').textContent = ''; }); }
   $('#clock').textContent = S.dur;
-  const cd = $('#cd'); ['3', '2', '1', 'DUEL!'].forEach((t, n) => later(n * 650, () => { cd.innerHTML = '<b></b>'; cd.firstChild.textContent = t; }));
+  AU.init(); AU.bgm(false);
+  const cd = $('#cd'); ['3', '2', '1', 'DUEL!'].forEach((t, n) => later(n * 650, () => { cd.innerHTML = '<b></b>'; cd.firstChild.textContent = t; AU.sfx(n < 3 ? 'count' : 'go'); if (n === 3) AU.bgm(true); }));
   later(1950, () => { if (G) G.F.forEach((f) => f.sp.play('idle')); });
   later(4 * 650, () => { cd.textContent = ''; if (!G) return; G.live = true; for (const p of G.P) { ask(p); p.locked = false; } });
 }
 
-function stop() { G = null; $('#game').classList.add('hidden'); $('#setup').classList.remove('hidden'); try { if (document.fullscreenElement) document.exitFullscreen(); } catch {} }
+function stop() { G = null; AU.bgm(false); $('#game').classList.add('hidden'); $('#setup').classList.remove('hidden'); try { if (document.fullscreenElement) document.exitFullscreen(); } catch {} }
 
 $('#goBtn').onclick = start; $('#againBtn').onclick = start; $('#backBtn').onclick = stop; $('#exitBtn').onclick = stop;
 $('#fsBtn').onclick = () => { try { const r = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); r && r.catch && r.catch(() => {}); } catch {} };
 addEventListener('keydown', (e) => { if (!G || e.target.matches('input,textarea') || e.repeat) return; const m = KEYMAP[e.key.toLowerCase()]; if (m) { e.preventDefault(); answer(G.P[m[0]], m[1]); } });
+
+// ───── install as an app (PWA) ─────
+{
+  let deferred = null; const btn = $('#instBtn'), msg = $('#instMsg');
+  const standalone = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone;
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; btn.classList.remove('hidden'); msg.textContent = ''; });
+  btn.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); try { await deferred.userChoice; } catch {} deferred = null; btn.classList.add('hidden'); });
+  addEventListener('appinstalled', () => { btn.classList.add('hidden'); msg.textContent = 'Aplikasi terpasang. Buka dari layar utama.'; });
+  let framed = false; try { framed = window.self !== window.top; } catch { framed = true; }
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !framed) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (!standalone) later(3500, () => { if (deferred) return;
+    msg.textContent = framed ? 'Untuk memasang sebagai aplikasi, buka game dari alamat GitHub Pages-nya.' : 'Untuk memasang: buka menu browser (⋮) lalu pilih "Instal aplikasi" atau "Tambahkan ke layar utama".'; });
+}
 
 // one frame callback on Sakuga's shared clock, so later() and the springs stay in step
 class Clock extends fx.Base {
   frame(dt) {
     if (!G) { if (ready) { const hh = $('#duo').clientHeight; HERO.forEach((h) => { h.scale(hh * 0.8 / 200); h.step(dt); }); } return; }
     G.intro += dt;
-    if (G.live) { G.t += dt; if (S.dur) { G.left -= dt; const s = Math.max(0, Math.ceil(G.left)); const ck = $('#clock'); if (ck.textContent !== String(s)) { ck.textContent = s; ck.style.color = s <= 10 ? '#ff4d5e' : ''; } if (G.left <= 0) finish(null); } }
+    if (G.live) AU.intense(G.P.some((p) => p.hp < p.max * 0.35) || (S.dur && G.left <= 20));
+    if (G.live) { G.t += dt; if (S.dur) { G.left -= dt; const s = Math.max(0, Math.ceil(G.left)); const ck = $('#clock'); if (ck.textContent !== String(s)) { ck.textContent = s; ck.style.color = s <= 10 ? '#ff4d5e' : ''; if (s <= 10 && s > 0) AU.sfx('tick'); } if (G.left <= 0) finish(null); } }
     const ar = $('#arena'), W = ar.clientWidth, sc = Math.min(Math.max(ar.clientHeight * 0.56, 90), 330, W * 0.42) / 200;
     const walk = Math.max(0, 1 - G.intro / 1.9);
     G.F.forEach((f, i) => {
       const s = i === 0 ? 1 : -1, lx = f.lx.step(dt), kx = f.kx.step(dt), r = f.tilt.step(dt), y = f.sq.step(dt);
       f.sp.scale(sc); f.sp.step(dt);
-      f.el.style.transform = `translateX(${(lx * s * W * 0.08 + kx - s * W * 0.3 * walk).toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${((1 + (1 - y) * 0.5) * s).toFixed(3)}, ${y.toFixed(3)})`;
+      if (f.dash) { const d = f.dash; d.t += dt; const k = d.dur ? Math.min(1, d.t / d.dur) : 1, e = 1 - (1 - k) ** 2; f.dx = d.from + (d.to - d.from) * e; if (k >= 1) f.dash = null; }
+      f.el.style.transform = `translateX(${(lx * s * W * 0.08 + kx + s * f.dx - s * W * 0.3 * walk).toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${((1 + (1 - y) * 0.5) * s).toFixed(3)}, ${y.toFixed(3)})`;
     });
     const sh = G.shake.step(dt); $('#arena').style.transform = Math.abs(sh) > 0.05 ? `translate(${(sh * 0.4).toFixed(1)}px, ${(sh * -0.15).toFixed(1)}px)` : '';
     for (const p of G.P) if (p.el) { const k = p.shake.step(dt); p.el.style.transform = Math.abs(k) > 0.05 ? `translateX(${(k * 0.6).toFixed(1)}px)` : ''; p.btns.forEach((b) => { const v = b.sq.step(dt); b.style.transform = Math.abs(v - 1) > 0.002 ? `scale(${1 + (1 - v) * 0.4}, ${v})` : ''; }); }
