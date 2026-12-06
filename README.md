@@ -1,6 +1,8 @@
 # Duel Kata — English & Arabic Camp
 
-Game duel kosakata dua pemain untuk kegiatan **English & Arabic Camp SMK Mambaul Ulum**. Dua pemain (atau dua kelompok) berdiri di depan satu layar. Masing-masing menjawab arti kata, dan setiap jawaban benar membuat karakternya menebas lawan.
+Game duel kosakata dua pemain untuk kegiatan **English & Arabic Camp SMK Mambaul Ulum**. Dua pemain (atau dua kelompok) berdiri di depan satu layar. Masing-masing menjawab arti kata, dan setiap jawaban benar membuat karakternya menyerang lawan.
+
+**Karakter:** Bayu (penari kipas, serangan angin biru) dan Sekar (pendekar selendang, serangan cahaya emas), bertarung di arena pendopo Jawa. Sisi pemain bisa ditukar di pengaturan.
 
 ## Cara main
 
@@ -24,7 +26,12 @@ Bank kata yang disimpan tersimpan di browser perangkat yang dipakai (localStorag
 
 ## Menjalankan
 
-Aplikasi ini satu file statis: buka `index.html` di browser, atau aktifkan GitHub Pages / deploy ke Vercel dari repo ini tanpa build.
+Aplikasi statis tanpa build: `index.html` plus folder `assets/`. Aktifkan GitHub Pages atau deploy ke Vercel dari repo ini. Untuk dibuka langsung dari komputer, jalankan server lokal (misal `python -m http.server`) agar gambar di `assets/` termuat.
+
+## Aset
+
+- `assets/bayu.webp`, `assets/sekar.webp`: atlas sprite yang dipotong dari sprite sheet karakter (latar dihapus, titik kaki disamakan). Koordinat frame ada di `META` dalam `index.html`.
+- `assets/pendopo.webp`, `assets/pendopo-sm.webp`: latar arena pendopo.
 
 ## Kredit
 

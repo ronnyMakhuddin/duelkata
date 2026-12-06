@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
 <style>
-/* VOICE: arena laga anak kemah — keras, cepat, tapi tetap ruang belajar
+/* VOICE: arena laga anak kemah di pendopo Jawa — seru, hangat, tetap ruang belajar
    IDEA: layar duel game fighting di papan sentuh kelas, dua pemain berdiri berdampingan
-   PICTURE: dua petarung orisinal di depan pita merah miring, efek tebasan sakuga saat jawaban benar
-   COLOUR and TYPE: hitam #07080c, pita merah #e8263f, P1 sian #3fd4ff, P2 emas #ffb321; Saira Condensed + Plus Jakarta Sans + Noto Naskh Arabic
+   PICTURE: Bayu (kipas, angin biru) dan Sekar (selendang, cahaya emas) bertarung di pendopo senja
+   COLOUR and TYPE: kayu gelap #140d08, emas #e8b04a, P1 biru #6cc4ff, P2 jingga #ff8a4c; Saira Condensed + Plus Jakarta Sans + Noto Naskh Arabic
    LAYOUT: HUD darah di atas, arena di tengah, dua panel soal berdampingan di bawah */
-:root{color-scheme:dark;--bg:#07080c;--pan:#10121a;--pan2:#171a25;--ln:#2a2f3e;--ink:#f3f4f8;--dim:#9096a8;--red:#e8263f;--p1:#3fd4ff;--p1d:#0f6f93;--p2:#ffb321;--p2d:#9a5a00;--ok:#2fe08a;--no:#ff4d5e;
+:root{color-scheme:dark;--bg:#140d08;--pan:#1f150e;--pan2:#2a1d14;--ln:#3f2e20;--ink:#f7ecdc;--dim:#bca488;--red:#c0392b;--gold:#e8b04a;--p1:#6cc4ff;--p1d:#1d5f8f;--p2:#ff8a4c;--p2d:#9a3b17;--ok:#2fe08a;--no:#ff4d5e;
 --hud:"Saira Condensed",Impact,"Arial Narrow",sans-serif;--ar:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;--sk-acc:#ff2e4d}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -31,18 +31,18 @@ button{cursor:pointer}
 
 <style>
 #setup{min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
-.hero{position:relative;overflow:hidden;padding:28px max(5vw,16px) 22px;background:#0b0c12}
-.hero::before{content:"";position:absolute;left:-10%;right:-10%;top:62%;height:60%;background:var(--red);transform:skewY(-4deg)}
+.hero{position:relative;overflow:hidden;padding:28px max(5vw,16px) 26px;min-height:340px;background:#2a1a0e url(assets/pendopo-sm.webp) 50% 70%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140d08f0 0%,#140d08c0 45%,#140d0820 75%)}
 .school{position:relative;display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:6px 12px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff12;font-weight:800;font-size:14px}
 .school i{width:10px;height:10px;border-radius:50%;background:var(--red)}
-.foot{padding:18px max(5vw,16px) 28px;text-align:center;font-size:13px;color:var(--dim);border-top:1px solid #1b1e29}
+.foot{padding:18px max(5vw,16px) 28px;text-align:center;font-size:13px;color:var(--dim);border-top:1px solid #2c1f15}
 .hero h1{position:relative;margin:0;font:900 clamp(44px,8vw,92px)/.9 var(--hud);font-style:italic;letter-spacing:.5px;text-wrap:balance}
-.hero h1 b{display:inline-block;margin-top:8px;padding:2px .25em 4px;background:#fff;color:var(--bg);font-size:.55em;transform:skewX(-8deg)}
-.hero p{position:relative;margin:10px 0 0;max-width:36em;color:#ffe9ec;font-weight:700}
-.hero .duo{position:absolute;right:max(4vw,10px);bottom:-6px;display:flex;gap:4px;height:150px}
-.hero .duo svg{height:100%;width:auto}
-.hero .duo svg:last-child{transform:scaleX(-1)}
-@media(max-width:700px){.hero .duo{position:relative;right:auto;justify-content:center;height:120px;margin-top:10px}}
+.hero h1 b{display:inline-block;margin-top:8px;padding:2px .25em 4px;background:var(--gold);color:var(--bg);font-size:.55em;transform:skewX(-8deg)}
+.hero p{position:relative;margin:12px 0 0;max-width:34em;color:#fbead2;font-weight:700}
+.hero .duo{position:absolute;right:max(3vw,8px);bottom:14px;width:min(46%,460px);height:230px}
+.hero .duo .ftr{bottom:0}.hero .duo #h0{left:28%}.hero .duo #h1{left:72%}
+.loading{position:relative;margin-top:10px;font-size:13px;color:var(--dim)}
+@media(max-width:760px){.hero .duo{position:relative;right:auto;width:100%;height:190px;margin-top:6px}.hero::before{background:linear-gradient(180deg,#140d08f0 0%,#140d08b0 55%,#140d0830 100%)}}
 .form{padding:24px max(5vw,16px) 40px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));max-width:1240px;width:100%;margin:0 auto}
 .card{background:var(--pan);border:1px solid var(--ln);border-radius:14px;padding:18px;display:grid;gap:16px;align-content:start}
 .card h2{margin:0;font:800 26px/1 var(--hud);font-style:italic}
@@ -70,8 +70,9 @@ details summary{cursor:pointer;font-weight:800;padding:10px 0}
   <header class="hero">
     <div class="school"><i></i>SMK Mambaul Ulum</div>
     <h1>Duel Kata<br><b>English &amp; Arabic Camp</b></h1>
-    <p>Dua pemain berdiri di depan layar. Jawab arti kata dengan benar untuk menebas lawan. Tiga benar beruntun = Triple Burst.</p>
-    <div class="duo" id="duo"></div>
+    <p>Bayu si penari kipas melawan Sekar si pendekar selendang di pendopo. Jawab arti kata dengan benar untuk menyerang lawan. Tiga benar beruntun = Triple Burst.</p>
+    <div class="loading" id="loadMsg">Memuat karakter…</div>
+    <div class="duo" id="duo" aria-hidden="true"><div class="ftr" id="h0"><div class="spr"></div></div><div class="ftr" id="h1"><div class="spr"></div></div></div>
   </header>
   <div class="form">
     <div class="card">
@@ -81,6 +82,7 @@ details summary{cursor:pointer;font-weight:800;padding:10px 0}
       <div><div class="lbl">Arah soal</div><div class="seg" id="sDir">
         <button data-v="w2m">Kata → Arti</button><button data-v="m2w">Arti → Kata</button><button data-v="mix">Acak</button></div></div>
       <div><div class="lbl">Topik (kosongkan = semua)</div><div class="seg" id="sTopic"></div></div>
+      <div><div class="lbl">Karakter</div><div class="seg" id="sChar"><button data-v="bs">P1 Bayu · P2 Sekar</button><button data-v="sb">P1 Sekar · P2 Bayu</button></div></div>
       <div class="names">
         <label>Pemain 1 (kiri)<input type="text" id="n1" maxlength="16" value="Kelompok A"></label>
         <label>Pemain 2 (kanan)<input type="text" id="n2" maxlength="16" value="Kelompok B"></label>
@@ -105,23 +107,23 @@ details summary{cursor:pointer;font-weight:800;padding:10px 0}
 </section>
 
 <style>
-#game{position:relative;height:100dvh;min-height:560px;display:grid;grid-template-rows:auto minmax(170px,1fr) auto;overflow:hidden;background:#0b0c12}
-.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:10px max(2vw,10px) 6px;background:var(--bg);border-bottom:1px solid #1b1e29}
+#game{position:relative;height:100dvh;min-height:560px;display:grid;grid-template-rows:auto minmax(170px,1fr) auto;overflow:hidden;background:#1a110a}
+.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:10px max(2vw,10px) 6px;background:var(--bg);border-bottom:2px solid var(--gold)}
 .side{display:grid;gap:4px}
 .side.r{text-align:right}
 .nm{font:800 clamp(16px,2.2vw,26px)/1 var(--hud);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side.l .nm{color:var(--p1)}.side.r .nm{color:var(--p2)}
-.bar{position:relative;height:clamp(14px,2vw,22px);background:#1a1d27;border:2px solid #000;transform:skewX(-18deg);overflow:hidden}
+.bar{position:relative;height:clamp(14px,2vw,22px);background:#2a1d14;border:2px solid #000;transform:skewX(-18deg);overflow:hidden}
 .bar i{position:absolute;top:0;bottom:0;transition:width .12s}
 .bar .gh{background:#fff;transition:width .5s .35s}
 .side.l .bar i{right:0}.side.r .bar i{left:0}
-.side.l .bar .fl{background:linear-gradient(#ff5a6c,var(--red))}.side.r .bar .fl{background:linear-gradient(#ff5a6c,var(--red))}
+.side.l .bar .fl,.side.r .bar .fl{background:linear-gradient(#ffd27a,var(--gold) 55%,#c4801f)}
 .hpn{font:700 13px/1 var(--hud);color:var(--dim);letter-spacing:.5px}
 .mid{text-align:center;min-width:76px}
 .clock{font:900 clamp(30px,4vw,48px)/1 var(--hud);font-variant-numeric:tabular-nums}
-.vs{font:900 14px/1 var(--hud);font-style:italic;color:var(--red);letter-spacing:2px}
+.vs{font:900 14px/1 var(--hud);font-style:italic;color:var(--gold);letter-spacing:2px}
 .tools{position:absolute;top:8px;right:10px;display:flex;gap:6px;z-index:2}
-.tb{min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--ln);background:#0b0c12cc;font-size:13px;font-weight:700}
+.tb{min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid #ffffff33;background:#140d08cc;font-size:13px;font-weight:700}
 </style>
 <section id="game" class="hidden" aria-label="Arena duel">
   <div class="hud" style="position:relative">
@@ -131,13 +133,12 @@ details summary{cursor:pointer;font-weight:800;padding:10px 0}
   </div>
 
 <style>
-.arena{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 120%,#1a1d2a,#07080c 70%)}
-.band{position:absolute;left:-8%;right:-8%;top:24%;height:42%;background:var(--red);transform:skewY(-3deg);display:grid;place-items:center;overflow:hidden}
-.band span{font:900 clamp(60px,14vw,190px)/1 var(--hud);font-style:italic;color:#c81d34;letter-spacing:4px;white-space:nowrap}
-.floor{position:absolute;left:0;right:0;bottom:0;height:16%;background:#0b0c12;border-top:2px solid #232736}
-.ftr{position:absolute;bottom:6%;height:min(78%,330px,40vw);aspect-ratio:140/180;transform-origin:50% 92%;will-change:transform}
-.ftr svg{width:100%;height:100%;overflow:visible}
-#f0{left:16%}#f1{right:16%}
+.arena{position:relative;overflow:hidden;background:#3a2412 url(assets/pendopo.webp) 50% 82%/cover no-repeat}
+.arena::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(#0000,#140d0855);pointer-events:none}
+.ftr{position:absolute;bottom:11%;width:0;height:0;transform-origin:0 0;will-change:transform;z-index:1}
+.spr{position:absolute;background-repeat:no-repeat}
+.shadow{position:absolute;left:-34px;top:-7px;width:68px;height:14px;border-radius:50%;background:#2a160866}
+#f0{left:27%}#f1{left:73%}
 .pop{position:absolute;pointer-events:none;font:900 clamp(30px,5vw,64px)/1 var(--hud);font-style:italic;color:#fff;-webkit-text-stroke:2px #07080c;paint-order:stroke;white-space:nowrap;animation:pop .95s forwards;transform:translate(-50%,-50%)}
 .pop.dmg{color:#fff}.pop.hit{font-size:clamp(26px,4vw,52px)}
 .pop.t0{color:var(--p1)}.pop.t1{color:var(--p2)}
@@ -148,31 +149,29 @@ details summary{cursor:pointer;font-weight:800;padding:10px 0}
 .cd b{font:900 clamp(70px,16vw,200px)/1 var(--hud);font-style:italic;color:#fff;-webkit-text-stroke:4px #07080c;paint-order:stroke;animation:pop .8s forwards}
 </style>
   <div class="arena" id="arena">
-    <div class="band"><span id="bandTxt">WORD</span></div>
-    <div style="position:absolute;top:10px;left:12px;z-index:2;font:800 13px/1 var(--hud);letter-spacing:.5px;color:var(--dim)">SMK MAMBAUL ULUM</div>
-    <div class="floor"></div>
-    <div class="ftr" id="f0"></div>
-    <div class="ftr" id="f1"></div>
+        <div style="position:absolute;top:10px;left:12px;z-index:2;font:800 13px/1 var(--hud);letter-spacing:.5px;color:#fff6e6;text-shadow:0 1px 3px #000">SMK MAMBAUL ULUM</div>
+        <div class="ftr" id="f0"><div class="spr"></div></div>
+    <div class="ftr" id="f1"><div class="spr"></div></div>
     <div class="cd" id="cd"></div>
     <div class="tools"><button class="tb" id="fsBtn">Layar penuh</button><button class="tb" id="exitBtn">Keluar</button></div>
   </div>
 
 <style>
-.panels{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--bg);border-top:3px solid var(--red)}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--bg);border-top:3px solid var(--gold)}
 .pn{position:relative;padding:12px max(1.6vw,10px) 12px;display:grid;gap:10px;align-content:start}
-.pn+.pn{border-left:2px solid #232736}
+.pn+.pn{border-left:2px solid var(--ln)}
 .ph{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--dim)}
 .tag{font:900 15px/1 var(--hud);font-style:italic;padding:4px 8px;border-radius:4px;color:var(--bg)}
 .pn[data-p="0"] .tag{background:var(--p1)}.pn[data-p="1"] .tag{background:var(--p2)}
 .dots{margin-left:auto;display:flex;gap:5px}
-.dots i{width:12px;height:12px;border-radius:50%;border:2px solid #3a4052}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid #5a4430}
 .pn[data-p="0"] .dots i.on{background:var(--p1);border-color:var(--p1)}.pn[data-p="1"] .dots i.on{background:var(--p2);border-color:var(--p2)}
 .wd{font:800 clamp(30px,4.4vw,60px)/1.1 "Plus Jakarta Sans",sans-serif;min-height:1.2em;overflow-wrap:anywhere}
 .wd[lang=ar]{font:700 clamp(36px,5.4vw,72px)/1.25 var(--ar);text-align:right}
 .ask{font-size:13px;color:var(--dim);font-weight:700;margin-top:-6px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.op{position:relative;display:flex;align-items:center;gap:10px;min-height:clamp(54px,8vh,84px);padding:8px 10px;border-radius:10px;border:2px solid #2a2f3e;background:var(--pan2);text-align:left;font-weight:800;font-size:clamp(16px,1.9vw,24px);line-height:1.2;transform-origin:50% 60%}
-.op .k{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:6px;background:#262a37;font:800 14px/1 var(--hud);color:var(--dim)}
+.op{position:relative;display:flex;align-items:center;gap:10px;min-height:clamp(54px,8vh,84px);padding:8px 10px;border-radius:10px;border:2px solid var(--ln);background:var(--pan2);text-align:left;font-weight:800;font-size:clamp(16px,1.9vw,24px);line-height:1.2;transform-origin:50% 60%}
+.op .k{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:6px;background:#3a2a1d;font:800 14px/1 var(--hud);color:var(--dim)}
 .op .t{flex:1;overflow-wrap:anywhere}
 .op .t[lang=ar]{font:700 clamp(22px,2.6vw,32px)/1.3 var(--ar);text-align:right}
 .pn[data-p="0"] .op:hover{border-color:var(--p1)}.pn[data-p="1"] .op:hover{border-color:var(--p2)}
@@ -478,9 +477,9 @@ const api = window.SakugaFX = {
 {
 const fx = window.SakugaFX, { Spring, at, burst, puff, shards, slash, lines, ticks, ring, kira, sfx, hollow, later, rnd } = fx;
 // effects palette tuned for a dark arena: two tones and a dark line
-Object.assign(fx.P, { fill: '#ffffff', shade: '#9fe6ff', line: '#07080c', accent: '#ff2e4d', ink: '#07080c', sfx: ['#ffffff', '#07080c'] });
+Object.assign(fx.P, { fill: '#ffffff', shade: '#ffe0a3', line: '#2a1608', accent: '#ff5a36', ink: '#2a1608', sfx: ['#ffffff', '#2a1608'] });
 const $ = (s) => document.querySelector(s);
-const COL = ['#3fd4ff', '#ffb321'];
+const COL = ['#6cc4ff', '#ff8a4c'];
 
 // ───── sample word banks (contoh; ganti di layar pengaturan) ─────
 const EN_DEF = `always = selalu | Frekuensi
@@ -577,7 +576,7 @@ const parse = (txt, lang) => txt.split('\n').map((l) => l.trim()).filter((l) => 
 }).filter((x) => x.w && x.m);
 
 // ───── settings ─────
-let S = { lang: 'en', dir: 'w2m', topics: [], hp: 1000, dur: 90 };
+let S = { lang: 'en', dir: 'w2m', topics: [], hp: 1000, dur: 90, char: 'bs' };
 try { Object.assign(S, JSON.parse(store.get('duel.s') || '{}')); } catch {}
 const tEn = $('#tEn'), tAr = $('#tAr');
 tEn.value = store.get('duel.en') || EN_DEF; tAr.value = store.get('duel.ar') || AR_DEF;
@@ -599,34 +598,54 @@ function drawTopics() {
     b.onclick = () => { S.topics = S.topics.includes(t) ? S.topics.filter((x) => x !== t) : [...S.topics, t]; b.setAttribute('aria-pressed', String(S.topics.includes(t))); saveS(); }; box.append(b); }
   $('#cEn').textContent = parse(tEn.value, 'en').length; $('#cAr').textContent = parse(tAr.value, 'ar').length;
 }
-seg('#sLang', 'lang'); seg('#sDir', 'dir'); seg('#sHp', 'hp', true); seg('#sDur', 'dur', true);
+seg('#sChar', 'char'); seg('#sLang', 'lang'); seg('#sDir', 'dir'); seg('#sHp', 'hp', true); seg('#sDur', 'dur', true);
 for (const t of [tEn, tAr]) t.addEventListener('input', drawTopics);
 drawTopics();
 $('#n1').value = store.get('duel.n1') || $('#n1').value; $('#n2').value = store.get('duel.n2') || $('#n2').value;
 $('#saveBank').onclick = () => { const ok = store.set('duel.en', tEn.value) && store.set('duel.ar', tAr.value); $('#bankMsg').textContent = ok ? 'Tersimpan.' : 'Browser ini tidak mengizinkan penyimpanan; bank kata tetap dipakai selama halaman terbuka.'; later(2500, () => { $('#bankMsg').textContent = ''; }); };
 $('#resetBank').onclick = () => { tEn.value = EN_DEF; tAr.value = AR_DEF; drawTopics(); $('#bankMsg').textContent = 'Contoh dikembalikan (belum disimpan).'; };
 
-// ───── fighters: original drawings, flat two tones and an outline ─────
-const fighter = (c1, c2) => `<svg viewBox="0 0 140 180" aria-hidden="true"><g stroke="#07080c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<ellipse cx="64" cy="172" rx="42" ry="6" fill="#000" stroke="none" opacity=".55"/>
-<path d="M50 116 L40 168 L56 169 L64 120Z" fill="${c2}"/><path d="M70 116 L84 166 L100 166 L82 114Z" fill="${c2}"/>
-<path d="M40 168 L56 169 L58 160 L42 160Z" fill="#20242f"/><path d="M84 166 L100 166 L98 158 L82 158Z" fill="#20242f"/>
-<path d="M50 52 Q26 46 6 58 Q24 58 34 63 Q18 70 8 86 Q34 72 54 62Z" fill="${c1}"/>
-<path d="M42 66 Q32 104 26 132 L60 122 L98 128 Q90 98 86 66Z" fill="${c2}"/>
-<path d="M46 60 L86 60 L90 112 L42 112Z" fill="#20242f"/>
-<path d="M58 60 L66 84 L74 60" fill="none" stroke="${c1}" stroke-width="3"/>
-<rect x="42" y="100" width="48" height="9" fill="${c1}"/>
-<circle cx="68" cy="38" r="17" fill="#f2d2b1"/>
-<path d="M50 38 Q50 16 70 18 Q88 21 86 38 L78 31 Q66 33 50 38Z" fill="#14161d"/>
-<path d="M51 33 L86 31 L86 37 L51 39Z" fill="${c1}"/>
-<path d="M76 44 L83 43" stroke-width="3"/>
-<path d="M82 68 L106 78 L102 87 L78 79Z" fill="#20242f"/>
-<path d="M102 82 L136 50 L140 54 L106 87Z" fill="#eaf7ff"/>
-<path d="M97 76 L110 90" stroke-width="5" stroke="#07080c"/><circle cx="104" cy="83" r="5" fill="${c1}"/>
-</g></svg>`;
-const F0 = fighter('#3fd4ff', '#0f6f93'), F1 = fighter('#ffb321', '#9a5a00');
-$('#duo').innerHTML = F0 + F1;
-$('#f0').innerHTML = F0; $('#f1').innerHTML = F1;
+// ───── fighters: sprite sheets (Bayu: kipas & angin, Sekar: selendang & cahaya) ─────
+// frames: [x, y, w, h, anchorX, anchorY] in the atlas; the anchor is the point between the feet
+const META = {"boy":{"w":2048,"h":1162,"frames":{"idle":[[1493,539,220,206,118.3,202.2],[1715,539,214,206,114.0,202.2],[1426,749,138,205,76.3,202.2],[1566,749,135,205,67.7,202.2],[0,749,200,206,104.3,201.1],[202,749,195,206,114.0,201.1],[1703,749,197,205,114.0,202.2],[399,749,198,206,116.1,202.2],[599,749,198,206,110.8,202.2],[799,749,198,206,114.0,201.1],[999,749,198,206,114.0,201.1]],"walk":[[1268,279,168,208,94.6,201.1],[1438,279,193,208,113.0,203.3],[673,539,190,207,109.8,203.3],[1633,279,178,208,104.3,204.3],[1813,279,191,208,109.8,201.1],[865,539,193,207,112.0,204.3]],"attack":[[1384,0,268,259,142.2,255.1],[1654,0,279,259,146.3,255.1],[0,279,280,258,149.1,253.7],[622,279,290,213,151.9,209.1],[357,0,329,276,135.2,264.8],[688,0,341,276,132.4,262.0],[0,0,355,277,128.2,260.6],[1031,0,351,269,112.2,257.8]],"block":[[0,539,227,208,122.7,202.2],[1060,539,219,207,117.1,203.3],[1199,749,225,206,121.5,202.2],[229,539,221,208,116.0,204.4],[452,539,219,208,118.2,203.3],[1281,539,210,207,117.1,203.3]],"victory":[[521,957,186,196,105.8,192.8],[876,957,221,177,111.4,173.8],[0,957,198,205,111.4,201.7],[914,279,191,213,100.3,210.6],[282,279,169,257,90.3,255.2],[453,279,167,250,88.6,247.4]],"ko":[[1099,957,170,145,87.1,141.9],[362,957,157,199,82.8,194.6],[200,957,160,203,88.2,197.8],[1107,279,159,213,91.4,208.6],[709,957,165,178,93.5,174.2],[1271,957,206,120,107.5,117.2],[1479,957,205,94,105.4,90.3],[1686,957,261,58,137.6,53.8]]}},"girl":{"w":2048,"h":835,"frames":{"idle":[[1307,0,81,208,39.4,203.8],[1390,0,82,208,41.3,204.7],[451,213,88,207,38.5,202.8],[1474,0,89,208,39.4,203.8],[200,0,80,209,39.4,204.7],[1078,423,83,205,41.3,201.9]],"walk":[[282,0,151,209,80.5,202.5],[1565,0,153,208,81.8,202.5],[894,213,148,206,76.7,202.5],[435,0,148,209,83.0,202.5],[1044,213,141,206,74.2,202.5],[1187,213,138,206,73.0,202.5],[1327,213,140,206,74.2,202.5],[1469,213,141,206,76.7,202.5]],"run":[[1163,423,122,205,62.7,201.3],[1287,423,120,205,61.4,200.0],[1409,423,136,205,70.6,200.0],[0,631,125,204,66.7,200.0],[127,631,136,204,74.5,200.0],[1720,0,110,208,58.8,203.9],[1547,423,136,205,69.3,200.0],[1685,423,145,205,69.3,200.0]],"attack":[[585,0,164,209,103.9,204.4],[265,631,167,204,106.1,201.1],[541,213,168,207,105.0,202.2],[751,0,181,209,119.3,204.4],[1612,213,341,206,116.0,201.1],[0,213,302,208,118.2,204.4],[934,0,371,209,116.0,204.4]],"block":[[434,631,137,162,68.5,158.0],[711,213,181,207,71.8,202.2],[0,423,197,206,80.7,202.2],[199,423,203,206,81.8,201.1],[404,423,228,206,93.9,202.2]],"special":[[1832,423,180,205,68.0,203.0],[634,423,231,206,67.0,203.0],[867,423,209,206,113.7,203.0],[304,213,145,208,69.0,204.1],[0,0,198,211,67.0,208.1]],"ko":[[1660,631,265,105,129.3,101.7],[1112,631,274,122,132.6,118.2],[1388,631,270,113,126.0,108.3],[573,631,265,147,128.2,143.6],[840,631,270,133,124.9,128.2]]}}};
+const R = (row, ids) => ids.map((k) => [row, k]), N = (n) => [...Array(n).keys()];
+const CH = {
+  bayu: { name: 'Bayu', img: 'assets/bayu.webp', m: META.boy, A: {
+    idle: { f: R('idle', N(11)), fps: 7, loop: 1 }, walk: { f: R('walk', N(6)), fps: 10, loop: 1 },
+    attack: { f: R('attack', [2, 3, 4, 5, 6, 7]), fps: 14, hit: 2 }, block: { f: R('block', [0, 1, 2, 2, 2, 5]), fps: 12 },
+    hurt: { f: R('ko', [3, 3, 3, 3]), fps: 10 }, ko: { f: R('ko', [3, 4, 5, 6, 7]), fps: 8, hold: 1 }, win: { f: R('victory', N(6)), fps: 8, hold: 1 } } },
+  sekar: { name: 'Sekar', img: 'assets/sekar.webp', m: META.girl, A: {
+    idle: { f: R('attack', [0, 1, 2, 3, 2, 1]), fps: 6, loop: 1 }, walk: { f: R('walk', N(8)), fps: 11, loop: 1 },
+    attack: { f: R('attack', [3, 4, 5, 6]), fps: 11, hit: 2 }, block: { f: R('block', [1, 2, 3, 4, 4]), fps: 12 },
+    hurt: { f: R('block', [0, 0, 0, 0]), fps: 10 }, ko: { f: [['block', 0], ...R('ko', [0, 1, 2])], fps: 7, hold: 1 }, win: { f: R('special', [2, 3, 4]), fps: 6, hold: 1 } } },
+};
+class Sprite {
+  constructor(el) { this.el = el; this.spr = el.querySelector('.spr'); this.sc = 1; }
+  set(ch) { this.ch = ch; this.spr.style.backgroundImage = `url(${ch.img})`; this.last = ''; this.play('idle'); return this; }
+  scale(s) { if (Math.abs(s - this.sc) > 0.002) { this.sc = s; this.last = ''; } }
+  play(name, onEnd) { this.name = name; this.a = this.ch.A[name]; this.t = 0; this.onEnd = onEnd; this.draw(0); }
+  step(dt) {
+    if (!this.a) return; this.t += dt; const a = this.a, n = a.f.length; let i = Math.floor(this.t * a.fps);
+    if (i >= n) { if (a.loop) i %= n; else if (a.hold) i = n - 1; else { const cb = this.onEnd; this.play('idle'); if (cb) cb(); return; } }
+    this.draw(i);
+  }
+  draw(i) {
+    const [r, k] = this.a.f[i], key = r + k + ':' + this.sc; if (key === this.last) return; this.last = key;
+    const [x, y, w, h, ax, ay] = this.ch.m.frames[r][k], s = this.sc, st = this.spr.style;
+    st.width = (w * s).toFixed(1) + 'px'; st.height = (h * s).toFixed(1) + 'px'; st.left = (-ax * s).toFixed(1) + 'px'; st.top = (-ay * s).toFixed(1) + 'px';
+    st.backgroundSize = `${(this.ch.m.w * s).toFixed(1)}px ${(this.ch.m.h * s).toFixed(1)}px`; st.backgroundPosition = `${(-x * s).toFixed(1)}px ${(-y * s).toFixed(1)}px`;
+  }
+}
+const pair = () => (S.char === 'sb' ? [CH.sekar, CH.bayu] : [CH.bayu, CH.sekar]);
+const HERO = [new Sprite($('#h0')), new Sprite($('#h1'))];
+$('#h1').style.transform = 'scaleX(-1)';
+const setHero = () => { const [a, b] = pair(); HERO[0].set(a); HERO[1].set(b); };
+let ready = false;
+{ const imgs = ['assets/bayu.webp', 'assets/sekar.webp', 'assets/pendopo.webp'].map((src) => new Promise((ok, no) => { const im = new Image(); im.onload = ok; im.onerror = no; im.src = src; }));
+  $('#goBtn').disabled = true;
+  Promise.all(imgs).then(() => { ready = true; $('#loadMsg').textContent = ''; $('#goBtn').disabled = false; setHero(); })
+    .catch(() => { $('#loadMsg').textContent = 'Gambar karakter gagal dimuat. Pastikan folder assets ikut terunggah.'; }); }
+$('#sChar').addEventListener('click', () => { if (ready) setHero(); });
 
 // ───── the game ─────
 let G = null;
@@ -688,57 +707,57 @@ function answer(p, n) {
     p.wrong++; p.combo = 0; setDots(p); b.classList.add('no'); p.missed.push(p.q.it);
     p.btns[p.q.opts.findIndex((x) => x.ok)].classList.add('ok');
     p.shake.v = 900; ticks(c.x, c.y - c.h / 2, { dir: -Math.PI / 2, n: 3, r: 8, len: 10, fan: 0.6 });
-    const f = G.F[p.i]; f.tilt.v += (p.i ? 1 : -1) * 160; f.sq.x = 0.9;
+    const f = G.F[p.i]; if (f.sp.name === 'idle') f.sp.play('hurt'); f.kx.v += (p.i ? 1 : -1) * 220;
     later(1400, () => { if (G && G.live) { ask(p); p.locked = false; } });
   }
 }
 
+function hitPt(f, fy = 0.55) { const p = at(f.el, 0, 0), H = 200 * f.sp.sc; return { x: p.x, y: p.y - H * fy, H, foot: p.y }; }
 function attack(a, d) {
   const triple = a.combo % 3 === 0, s = a.i === 0 ? 1 : -1, fa = G.F[a.i], fd = G.F[d.i];
   let dmg = 80 + 15 * Math.min(a.combo - 1, 6); if (triple) dmg = Math.round(dmg * 2.2);
   const blocked = d.guard > G.t && !triple;
   if (blocked) dmg = Math.round(dmg * 0.3);
-  fa.sq.x = 0.84; fa.sq.v = 0;                                     // anticipation: crouch
-  later(90, () => {
+  fa.sp.play('attack'); const hitMs = fa.sp.a.hit / fa.sp.a.fps * 1000;   // the hit lands on the frame where the wind / light leaves the hand
+  fa.lx.to = 1; later(hitMs + 140, () => { fa.lx.to = 0; });
+  if (blocked) later(Math.max(0, hitMs - 170), () => { if (G && G.live && fd.sp.name !== 'attack') fd.sp.play('block'); });
+  later(hitMs, () => {
     if (!G || !G.live) return;
-    fa.lx.to = 1; later(170, () => { fa.lx.to = 0; });             // the lunge
     d.hp = Math.max(0, d.hp - dmg); setHp(d);
-    const c = at(fd.el, 0.5, 0.42), ac = at(fa.el, 0.5, 0.2);
+    const c = hitPt(fd), ac = hitPt(fa, 1.1);
     if (blocked) {
-      const sh = document.createElement('div'); sh.className = 'shield'; const r = $('#arena').getBoundingClientRect();
-      sh.innerHTML = `<svg viewBox="0 0 100 100"><path d="M50 4 L90 27 L90 73 L50 96 L10 73 L10 27Z" fill="${COL[d.i]}33" stroke="${COL[d.i]}" stroke-width="5"/><path d="M50 18 L78 34 L78 66 L50 82 L22 66 L22 34Z" fill="none" stroke="#fff" stroke-width="2"/></svg>`;
-      sh.style.left = (c.x - r.left - scrollX) + 'px'; sh.style.top = (c.y - r.top - scrollY) + 'px'; sh.style.transform = 'translate(-50%,-50%)'; $('#arena').append(sh); later(700, () => sh.remove());
-      ring(c.x - s * 20, c.y, { rx: 30, ry: 60, w: 6, life: 0.4 }); ticks(c.x - s * 30, c.y, { dir: s > 0 ? Math.PI : 0, n: 5, r: 30, len: 16, fan: 0.4 });
-      sfx('kachi', c.x, c.y - 70, { size: 110 });
-      fd.kx.v += s * 260; pop('BLOCK', c.x, c.y + 40, 't' + d.i);
+      ring(c.x - s * c.H * 0.25, c.y, { rx: 24, ry: 64, w: 6, life: 0.4 }); ticks(c.x - s * c.H * 0.3, c.y, { dir: s > 0 ? Math.PI : 0, n: 5, r: 26, len: 16, fan: 0.4 });
+      sfx('kachi', c.x, c.y - c.H * 0.5, { size: 110 });
+      fd.kx.v += s * 260; pop('BLOCK', c.x, c.y + c.H * 0.2, 't' + d.i);
     } else {
-      slash(c.x, c.y, { len: triple ? 190 : 130, thick: triple ? 26 : 16, ang: s > 0 ? -0.5 : -Math.PI + 0.5, col: COL[a.i] });
-      burst(c.x + s * 10, c.y, { r: triple ? 96 : 54, spikes: triple ? 16 : 13 });
-      lines(c.x - s * 50, c.y, { dir: s > 0 ? Math.PI : 0, n: triple ? 12 : 7, len: 70, spread: 50 });
+      burst(c.x - s * c.H * 0.05, c.y, { r: triple ? 96 : 54, spikes: triple ? 16 : 13 });
+      lines(c.x - s * 60, c.y, { dir: s > 0 ? Math.PI : 0, n: triple ? 12 : 7, len: 70, spread: 50 });
       later(60, () => shards(c.x, c.y, { dir: s > 0 ? -0.3 : -Math.PI + 0.3, arc: 1.8, n: triple ? 12 : 6, speed: 260 }));
-      later(140, () => puff(c.x + s * 30, at(fd.el, 0.5, 0.95).y, { size: 12, n: 4, vx: s * 40, vy: -10 }));
-      fd.kx.v += s * (triple ? 1500 : 850); fd.tilt.v += s * (triple ? 520 : 300); fd.sq.x = 0.88;
+      later(140, () => puff(c.x + s * 30, c.foot, { size: 12, n: 4, vx: s * 40, vy: -10 }));
+      fd.kx.v += s * (triple ? 1500 : 850); fd.tilt.v += s * (triple ? 260 : 140);
+      if (fd.sp.name !== 'attack') fd.sp.play('hurt');
       if (!fx.calm) G.shake.v += triple ? 900 : 420;
-      if (triple) { sfx('don', c.x, c.y - 90, { size: 170, ...hollow() }); ring(c.x, at(fd.el, .5, .95).y, { rx: 80, ry: 16, w: 7, life: 0.6 }); pop('TRIPLE BURST', at($('#arena'), .5 - s * .08, .5).x, at($('#arena'), .5, .86).y, 'big', 1100); }
-      else sfx('shu', c.x + s * 40, c.y - 70, { size: 80 });
-      pop('-' + dmg, c.x - s * 90, c.y - 80, 'dmg');
+      if (triple) { sfx('don', c.x, c.y - c.H * 0.55, { size: 170, ...hollow() }); ring(c.x, c.foot, { rx: 80, ry: 16, w: 7, life: 0.6 }); pop('TRIPLE BURST', at($('#arena'), .5 - s * .08, .5).x, at($('#arena'), .5, .2).y, 'big', 1100); }
+      else sfx('shu', c.x + s * 40, c.y - c.H * 0.45, { size: 80 });
+      pop('-' + dmg, c.x - s * c.H * 0.45, c.y - c.H * 0.35, 'dmg');
     }
-    pop(a.combo + ' HIT', ac.x, ac.y - 10, 'hit t' + a.i);
+    pop(a.combo + ' HIT', ac.x, ac.y, 'hit t' + a.i);
     if (d.hp <= 0) ko(a, d);
   });
 }
 
 function ko(w, l) {
-  G.live = false; const s = w.i === 0 ? 1 : -1, fl = G.F[l.i];
-  fl.tilt.to = s * 78; fl.kx.to = s * 40;
-  later(380, () => { const p = at(fl.el, 0.5, 0.95); sfx('zuza', p.x, p.y - 60, { size: 140, ...hollow() }); puff(p.x, p.y, { size: 18, n: 6, vx: s * 60, vy: -14, life: 1 }); });
+  G.live = false; const s = w.i === 0 ? 1 : -1, fl = G.F[l.i], fw = G.F[w.i];
+  later(150, () => { fl.sp.play('ko'); fl.kx.to = s * 30; });
+  later(900, () => fw.sp.play('win'));
+  later(560, () => { const p = hitPt(fl); sfx('zuza', p.x, p.foot - p.H * 0.4, { size: 140, ...hollow() }); puff(p.x, p.foot, { size: 18, n: 6, vx: s * 60, vy: -14, life: 1 }); });
   later(400, () => pop('K.O.', at($('#arena')).x, at($('#arena')).y, 'big', 1300));
-  later(1700, () => finish(w));
+  later(2100, () => finish(w));
 }
 
 function finish(w) {
   G.live = false; const [a, b] = G.P;
-  if (!w) w = a.hp === b.hp ? null : (a.hp > b.hp ? a : b);
+  if (!w) { w = a.hp === b.hp ? null : (a.hp > b.hp ? a : b); if (w) { G.F[w.i].sp.play('win'); G.F[1 - w.i].sp.play('ko'); } }
   $('#rTitle').textContent = w ? `${w.name} menang!` : 'Seri!';
   $('#rTitle').style.color = w ? COL[w.i] : '#fff';
   const grid = $('#rGrid'); grid.textContent = '';
@@ -764,13 +783,15 @@ function start() {
   const names = [$('#n1').value.trim() || 'Pemain 1', $('#n2').value.trim() || 'Pemain 2'];
   store.set('duel.n1', names[0]); store.set('duel.n2', names[1]);
   const mk = (i) => ({ i, name: names[i], hp: S.hp, max: S.hp, combo: 0, best: 0, right: 0, wrong: 0, missed: [], queue: [], locked: true, guard: -1 });
-  const mkF = (i) => ({ el: $('#f' + i), lx: new Spring(0, 260, 18), kx: new Spring(0, 140, 16), tilt: new Spring(0, 180, 12), sq: new Spring(1, 420, 13) });
-  G = { all, pool, t: 0, left: S.dur, live: false, P: [mk(0), mk(1)], F: [mkF(0), mkF(1)], shake: new Spring(0, 500, 12) };
-  $('#bandTxt').textContent = S.lang === 'en' ? 'ENGLISH' : S.lang === 'ar' ? 'ARABIC' : 'CAMP';
+  const chs = pair();
+  const mkF = (i) => ({ el: $('#f' + i), sp: new Sprite($('#f' + i)).set(chs[i]), lx: new Spring(0, 260, 18), kx: new Spring(0, 140, 16), tilt: new Spring(0, 180, 12), sq: new Spring(1, 420, 13) });
+  G = { all, pool, t: 0, intro: 0, left: S.dur, live: false, P: [mk(0), mk(1)], F: [mkF(0), mkF(1)], shake: new Spring(0, 500, 12) };
+  G.F.forEach((f) => f.sp.play('walk'));
   $('#setup').classList.add('hidden'); $('#game').classList.remove('hidden'); $('#res').classList.add('hidden');
   for (const p of G.P) { buildPanel(p); setHp(p); setDots(p); $('#nm' + p.i).textContent = p.name; p.wd.textContent = '…'; p.btns.forEach((b) => { b.querySelector('.t').textContent = ''; }); }
   $('#clock').textContent = S.dur;
   const cd = $('#cd'); ['3', '2', '1', 'DUEL!'].forEach((t, n) => later(n * 650, () => { cd.innerHTML = '<b></b>'; cd.firstChild.textContent = t; }));
+  later(1950, () => { if (G) G.F.forEach((f) => f.sp.play('idle')); });
   later(4 * 650, () => { cd.textContent = ''; if (!G) return; G.live = true; for (const p of G.P) { ask(p); p.locked = false; } });
 }
 
@@ -783,12 +804,15 @@ addEventListener('keydown', (e) => { if (!G || e.target.matches('input,textarea'
 // one frame callback on Sakuga's shared clock, so later() and the springs stay in step
 class Clock extends fx.Base {
   frame(dt) {
-    if (!G) return;
+    if (!G) { if (ready) { const hh = $('#duo').clientHeight; HERO.forEach((h) => { h.scale(hh * 0.8 / 200); h.step(dt); }); } return; }
+    G.intro += dt;
     if (G.live) { G.t += dt; if (S.dur) { G.left -= dt; const s = Math.max(0, Math.ceil(G.left)); const ck = $('#clock'); if (ck.textContent !== String(s)) { ck.textContent = s; ck.style.color = s <= 10 ? '#ff4d5e' : ''; } if (G.left <= 0) finish(null); } }
-    const W = $('#arena').clientWidth;
+    const ar = $('#arena'), W = ar.clientWidth, sc = Math.min(Math.max(ar.clientHeight * 0.56, 90), 330, W * 0.42) / 200;
+    const walk = Math.max(0, 1 - G.intro / 1.9);
     G.F.forEach((f, i) => {
       const s = i === 0 ? 1 : -1, lx = f.lx.step(dt), kx = f.kx.step(dt), r = f.tilt.step(dt), y = f.sq.step(dt);
-      f.el.style.transform = `translateX(${(lx * s * W * 0.22 + kx).toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${((1 + (1 - y) * 0.5) * s).toFixed(3)}, ${y.toFixed(3)})`;
+      f.sp.scale(sc); f.sp.step(dt);
+      f.el.style.transform = `translateX(${(lx * s * W * 0.08 + kx - s * W * 0.3 * walk).toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${((1 + (1 - y) * 0.5) * s).toFixed(3)}, ${y.toFixed(3)})`;
     });
     const sh = G.shake.step(dt); $('#arena').style.transform = Math.abs(sh) > 0.05 ? `translate(${(sh * 0.4).toFixed(1)}px, ${(sh * -0.15).toFixed(1)}px)` : '';
     for (const p of G.P) if (p.el) { const k = p.shake.step(dt); p.el.style.transform = Math.abs(k) > 0.05 ? `translateX(${(k * 0.6).toFixed(1)}px)` : ''; p.btns.forEach((b) => { const v = b.sq.step(dt); b.style.transform = Math.abs(v - 1) > 0.002 ? `scale(${1 + (1 - v) * 0.4}, ${v})` : ''; }); }
