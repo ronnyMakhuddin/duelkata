@@ -26,7 +26,7 @@ Ingin memakai lagu sendiri? Taruh file `assets/bgm.mp3` di repo; game otomatis m
 
 ## Pasang sebagai aplikasi
 
-Game ini PWA: buka dari alamat GitHub Pages, lalu tekan **Pasang aplikasi** di halaman depan (atau menu browser ⋮ → *Instal aplikasi* / *Tambahkan ke layar utama*). Setelah dibuka sekali, game tetap bisa dimainkan tanpa internet.
+Game ini PWA: buka https://duelkata.vercel.app di Chrome, lalu pilih menu browser ⋮ → *Instal aplikasi* / *Tambahkan ke layar utama*. Setelah dibuka sekali, game tetap bisa dimainkan tanpa internet.
 
 ## Bank kata
 

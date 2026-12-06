@@ -49,7 +49,6 @@ button{cursor:pointer}
 .hero .duo{position:absolute;right:max(3vw,8px);bottom:14px;width:min(46%,460px);height:230px}
 .hero .duo .ftr{bottom:0}.hero .duo #h0{left:28%}.hero .duo #h1{left:72%}
 .loading{position:relative;margin-top:10px;font-size:13px;color:var(--dim)}
-.inst{position:relative;margin-top:12px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--gold);background:#140d08cc;color:var(--gold);font-weight:800}
 @media(max-width:760px){.hero .duo{position:relative;right:auto;width:100%;height:190px;margin-top:6px}.hero::before{background:linear-gradient(180deg,#140d08f0 0%,#140d08b0 55%,#140d0830 100%)}}
 .form{padding:24px max(5vw,16px) 40px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));max-width:1240px;width:100%;margin:0 auto}
 .card{background:var(--pan);border:1px solid var(--ln);border-radius:14px;padding:18px;display:grid;gap:16px;align-content:start}
@@ -80,8 +79,6 @@ details summary{cursor:pointer;font-weight:800;padding:10px 0}
     <h1>Duel Kata<br><b>English &amp; Arabic Camp</b></h1>
     <p>Bayu si penari kipas melawan Sekar si pendekar selendang di pendopo. Jawab arti kata dengan benar untuk menyerang lawan. Tiga benar beruntun = Triple Burst.</p>
     <div class="loading" id="loadMsg">Memuat karakter…</div>
-    <button class="inst hidden" id="instBtn" type="button">Pasang aplikasi</button>
-    <div class="loading" id="instMsg"></div>
     <div class="duo" id="duo" aria-hidden="true"><div class="ftr" id="h0"><div class="spr"></div></div><div class="ftr" id="h1"><div class="spr"></div></div></div>
   </header>
   <div class="form">
@@ -908,18 +905,9 @@ $('#goBtn').onclick = start; $('#againBtn').onclick = start; $('#backBtn').oncli
 $('#fsBtn').onclick = () => { try { const r = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); r && r.catch && r.catch(() => {}); } catch {} };
 addEventListener('keydown', (e) => { if (!G || e.target.matches('input,textarea') || e.repeat) return; const m = KEYMAP[e.key.toLowerCase()]; if (m) { e.preventDefault(); answer(G.P[m[0]], m[1]); } });
 
-// ───── install as an app (PWA) ─────
-{
-  let deferred = null; const btn = $('#instBtn'), msg = $('#instMsg');
-  const standalone = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone;
-  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; btn.classList.remove('hidden'); msg.textContent = ''; });
-  btn.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); try { await deferred.userChoice; } catch {} deferred = null; btn.classList.add('hidden'); });
-  addEventListener('appinstalled', () => { btn.classList.add('hidden'); msg.textContent = 'Aplikasi terpasang. Buka dari layar utama.'; });
-  let framed = false; try { framed = window.self !== window.top; } catch { framed = true; }
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !framed) navigator.serviceWorker.register('sw.js').catch(() => {});
-  if (!standalone) later(3500, () => { if (deferred) return;
-    msg.textContent = framed ? 'Untuk memasang sebagai aplikasi, buka game dari alamat GitHub Pages-nya.' : 'Untuk memasang: buka menu browser (⋮) lalu pilih "Instal aplikasi" atau "Tambahkan ke layar utama".'; });
-}
+// ───── offline support (PWA): the browser menu can still install it ─────
+{ let framed = false; try { framed = window.self !== window.top; } catch { framed = true; }
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !framed) navigator.serviceWorker.register('sw.js').catch(() => {}); }
 
 // one frame callback on Sakuga's shared clock, so later() and the springs stay in step
 class Clock extends fx.Base {
